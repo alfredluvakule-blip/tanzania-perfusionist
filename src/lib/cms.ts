@@ -7,7 +7,7 @@ import { CASE_SECTIONS, RESEARCH_CATEGORIES, type Role } from "./types";
 
 export type FieldType =
   | "text" | "textarea" | "richtext" | "select" | "date" | "number" | "url"
-  | "tags" | "lines" | "refs" | "boolean" | "image";
+  | "tags" | "lines" | "refs" | "boolean" | "image" | "images";
 
 export interface Field {
   name: string; // dot-path allowed, e.g. "sections.outcomes"
@@ -44,7 +44,8 @@ export const COLLECTIONS: Collection[] = [
       { name: "body", label: "Article", type: "richtext", required: true, help: "Separate paragraphs with a blank line. Link original sources." },
       { name: "author", label: "Author", type: "text", required: true },
       { name: "published_at", label: "Publication date", type: "date", required: true },
-      { name: "image_url", label: "Photograph", type: "image" },
+      { name: "image_url", label: "Cover photo (shown on the news cards)", type: "image" },
+      { name: "gallery", label: "More photos (shown in the article)", type: "images", help: "Optional. Upload one or more photos; they appear in full on the article page." },
       { name: "tags", label: "Tags", type: "tags" },
     ],
   },

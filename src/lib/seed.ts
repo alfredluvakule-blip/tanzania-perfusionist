@@ -565,6 +565,34 @@ export const publications: Publication[] = [
 ];
 
 export const news: NewsArticle[] = [
+  // Real community news (not samples). Photos are in public/images/news/.
+  {
+    id: "n-graduation-2026",
+    slug: "congratulations-cardiovascular-perfusion-specialists-class-of-2026",
+    title: "Congratulations to our new Cardiovascular Perfusion Specialists – Class of 2026!",
+    summary:
+      "The Tanzania Perfusionist community proudly congratulates CCP Martine Masune, CCP Hatibu Zuberi and CCP Elizabeth Satima, our newly qualified Cardiovascular Perfusion Specialists (2026).",
+    body: [
+      "🎓 **CONGRATULATIONS TO OUR NEW CARDIOVASCULAR PERFUSION SPECIALISTS – CLASS OF 2026!** 🎉",
+      "The Tanzania Perfusionist community proudly congratulates our newly qualified **Cardiovascular Perfusion Specialists (2026)**:",
+      "🏅 **CCP Martine Masune**",
+      "🏅 **CCP Hatibu Zuberi**",
+      "🏅 **CCP Elizabeth Satima**",
+      "This achievement marks an important milestone in your professional journeys and a significant step forward for cardiovascular perfusion in Tanzania.",
+      "Your dedication, commitment, hard work, and passion for advancing cardiac care are truly inspiring.",
+      "As you embark on this new chapter, may you continue to uphold the highest standards of professionalism, patient safety, and excellence in cardiovascular perfusion.",
+      "You are part of the growing team helping to strengthen cardiac surgery and save lives in Tanzania.",
+      "**Congratulations once again! We are proud of you!** 🇹🇿❤️",
+      "**TANZANIA PERFUSIONIST COMMUNITY**",
+      "*Advancing Perfusion. Strengthening Cardiac Care. Saving Lives.* ❤️",
+    ].join("\n\n"),
+    category: "Announcements",
+    author: "Tanzania Perfusionist Community",
+    published_at: "2026-12-05",
+    image_url: "/images/news/graduation-2026-cover.webp",
+    gallery: ["/images/news/graduation-2026-thumbs-up.webp", "/images/news/graduation-2026-caps.webp"],
+    tags: ["graduation", "class of 2026", "training"],
+  },
   {
     id: "n-1",
     slug: "welcome-to-tanzania-perfusionist",
