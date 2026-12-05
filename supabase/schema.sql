@@ -147,6 +147,7 @@ create table if not exists public.news_articles (
   image_url text,
   tags text[] not null default '{}'
 );
+alter table public.news_articles add column if not exists gallery text[] not null default '{}';
 
 create table if not exists public.publications (
   id uuid primary key default gen_random_uuid(),

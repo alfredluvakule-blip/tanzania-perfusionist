@@ -24,7 +24,21 @@ async function fromTable<T>(table: string, fallback: T[], order: string, ascendi
   return data as T[];
 }
 
-export const getNews = () => fromTable<NewsArticle>("news_articles", seed.news, "published_at");
+/**
+ * News: posts added in /admin (Supabase) plus real posts kept in code (seed.ts entries
+ * without is_sample). Sample placeholders only show while there is no real news at all.
+ */
+export async function getNews(): Promise<NewsArticle[]> {
+  const builtIn = seed.news.filter((n) => !n.is_sample);
+  let fromDb: NewsArticle[] = [];
+  if (anon) {
+    const { data, error } = await anon.from("news_articles").select("*").eq("status", "published");
+    if (!error && data) fromDb = data as NewsArticle[];
+  }
+  const real = [...fromDb, ...builtIn.filter((b) => !fromDb.some((d) => d.slug === b.slug))]
+    .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+  return real.length ? real : seed.news.filter((n) => n.is_sample);
+}
 export const getPublications = () => fromTable<Publication>("publications", seed.publications, "year");
 export const getMilestones = () => fromTable<Milestone>("timeline_milestones", seed.milestones, "year", true);
 export const getLegacy = () => fromTable<LegacyStory>("legacy_stories", seed.legacyStories, "created_at");

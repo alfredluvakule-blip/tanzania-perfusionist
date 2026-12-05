@@ -95,7 +95,7 @@ export default async function Home() {
           href="/news" cta="All news" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {news.slice(0, 4).map((a, i) => (
-            <Reveal key={a.id} delay={i * 0.06} className={i === 0 ? "lg:col-span-2" : ""}>
+            <Reveal key={a.id} delay={i * 0.06} className={i === 0 ? (news.length === 1 ? "md:col-span-2 lg:col-span-3" : "lg:col-span-2") : ""}>
               <NewsCard a={a} i={i} featured={i === 0} />
             </Reveal>
           ))}

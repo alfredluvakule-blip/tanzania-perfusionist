@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { Loader2, Upload, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase";
 import { getPath, setPath, slugify, type Collection, type Field } from "@/lib/cms";
 
@@ -11,7 +11,7 @@ function toInput(f: Field, v: unknown): string | boolean {
   if (f.type === "boolean") return Boolean(v);
   if (v == null) return "";
   if (f.type === "tags" && Array.isArray(v)) return v.join(", ");
-  if (f.type === "lines" && Array.isArray(v)) return v.join("\n");
+  if ((f.type === "lines" || f.type === "images") && Array.isArray(v)) return v.join("\n");
   if (f.type === "refs" && Array.isArray(v)) return (v as { label: string; url?: string }[]).map((r) => (r.url ? `${r.label} | ${r.url}` : r.label)).join("\n");
   return String(v);
 }
@@ -21,7 +21,7 @@ function fromInput(f: Field, v: string | boolean): unknown {
   const s = String(v).trim();
   if (f.type === "number") return s === "" ? null : Number(s);
   if (f.type === "tags") return s ? s.split(",").map((t) => t.trim()).filter(Boolean) : [];
-  if (f.type === "lines") return s ? s.split("\n").map((t) => t.trim()).filter(Boolean) : [];
+  if (f.type === "lines" || f.type === "images") return s ? s.split("\n").map((t) => t.trim()).filter(Boolean) : [];
   if (f.type === "refs")
     return s ? s.split("\n").filter((l) => l.trim()).map((l) => { const [label, url] = l.split("|").map((x) => x.trim()); return url ? { label, url } : { label }; }) : [];
   return s === "" ? null : s;
@@ -46,16 +46,33 @@ export function ContentForm({
 
   const set = (k: string, v: string | boolean) => setValues((s) => ({ ...s, [k]: v }));
 
-  async function upload(name: string, file: File) {
+  async function uploadOne(file: File): Promise<string | null> {
     const sb = getBrowserSupabase();
-    if (!sb) return setError("Uploads need the database connected.");
-    setUploading(name);
+    if (!sb) { setError("Uploads need the database connected."); return null; }
     const { data: u } = await sb.auth.getUser();
     const path = `${u.user?.id ?? "anon"}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
     const { error: e } = await sb.storage.from("media").upload(path, file, { upsert: false });
+    if (e) { setError(`Upload failed: ${e.message}`); return null; }
+    return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+  }
+
+  async function upload(name: string, file: File) {
+    setUploading(name);
+    const url = await uploadOne(file);
     setUploading(null);
-    if (e) return setError(`Upload failed: ${e.message}`);
-    set(name, sb.storage.from("media").getPublicUrl(path).data.publicUrl);
+    if (url) set(name, url);
+  }
+
+  /** Several photos at once, appended to a one-URL-per-line list. */
+  async function uploadMany(name: string, files: FileList) {
+    setUploading(name);
+    const urls: string[] = [];
+    for (const file of Array.from(files)) {
+      const url = await uploadOne(file);
+      if (url) urls.push(url);
+    }
+    setUploading(null);
+    if (urls.length) setValues((s) => ({ ...s, [name]: [String(s[name] ?? "").trim(), ...urls].filter(Boolean).join("\n") }));
   }
 
   async function save(e: React.FormEvent, publish?: boolean) {
@@ -105,6 +122,28 @@ export function ContentForm({
                   </select>
                 ) : ["textarea", "richtext", "lines", "refs"].includes(f.type) ? (
                   <textarea id={id} required={f.required} rows={f.type === "richtext" ? 10 : 4} value={String(v)} onChange={(e) => set(f.name, e.target.value)} className="input" />
+                ) : f.type === "images" ? (
+                  <div className="space-y-3">
+                    {String(v).trim() && (
+                      <ul className="flex flex-wrap gap-3">
+                        {String(v).split("\n").map((u) => u.trim()).filter(Boolean).map((u) => (
+                          <li key={u} className="relative h-24 w-24 overflow-hidden rounded-xl ring-1 ring-navy-100">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={u} alt="" className="h-full w-full object-cover" />
+                            <button type="button" aria-label="Remove photo"
+                              onClick={() => set(f.name, String(v).split("\n").map((x) => x.trim()).filter((x) => x && x !== u).join("\n"))}
+                              className="absolute right-1 top-1 rounded-full bg-navy-900/80 p-1 text-white hover:bg-pulse-600">
+                              <X className="h-3 w-3" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <label className="btn-outline inline-flex cursor-pointer !py-2">
+                      {uploading === f.name ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Upload photos
+                      <input id={id} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => e.target.files?.length && uploadMany(f.name, e.target.files)} />
+                    </label>
+                  </div>
                 ) : f.type === "image" ? (
                   <div className="flex flex-wrap items-center gap-3">
                     <input id={id} type="url" value={String(v)} onChange={(e) => set(f.name, e.target.value)} placeholder="https://… or upload" className="input flex-1" />

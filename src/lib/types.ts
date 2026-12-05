@@ -11,6 +11,8 @@ export interface NewsArticle {
   author: string;
   published_at: string;
   image_url?: string | null;
+  /** Extra photos shown on the article page (uploaded in /admin or stored in public/images/news). */
+  gallery?: string[] | null;
   tags?: string[];
   is_sample?: boolean;
 }
