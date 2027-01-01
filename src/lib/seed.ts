@@ -567,6 +567,28 @@ export const publications: Publication[] = [
 export const news: NewsArticle[] = [
   // Real community news (not samples). Photos are in public/images/news/.
   {
+    id: "n-new-year-2027",
+    slug: "happy-new-year-2027",
+    title: "Happy New Year 2027 from Tanzania Perfusionists!",
+    summary:
+      "Tanzania Perfusionists wish you a Happy New Year 2027. Heri ya Mwaka Mpya 2027 kutoka kwa Tanzania Perfusionists!",
+    body: [
+      "🎉 **HAPPY NEW YEAR 2027!** 🇹🇿",
+      "**Tanzania Perfusionists wanawatakia Heri ya Mwaka Mpya 2027!**",
+      "Tanzania Perfusionists wish all our colleagues, students, patients, families and friends a happy, healthy and blessed New Year.",
+      "Thank you for everything you did in 2026 to keep hearts beating. May 2027 bring you peace, good health and success.",
+      "Asanteni kwa yote mliyofanya mwaka 2026. Tunawatakia mwaka 2027 wenye amani, afya njema na mafanikio.",
+      "**TANZANIA PERFUSIONIST COMMUNITY**",
+      "*Advancing Perfusion. Strengthening Cardiac Care. Saving Lives.* ❤️",
+    ].join("\n\n"),
+    category: "Announcements",
+    author: "Tanzania Perfusionist Community",
+    published_at: "2027-01-01",
+    image_url: "/images/news/new-year-2027-cover.webp",
+    gallery: ["/images/news/new-year-2027-poster.webp"],
+    tags: ["new year", "2027", "greetings"],
+  },
+  {
     id: "n-graduation-2026",
     slug: "congratulations-cardiovascular-perfusion-specialists-class-of-2026",
     title: "Congratulations to our new Cardiovascular Perfusion Specialists – Class of 2026!",
