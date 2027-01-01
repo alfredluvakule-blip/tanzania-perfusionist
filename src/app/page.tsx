@@ -12,6 +12,7 @@ import { MediaGallery } from "@/components/MediaGallery";
 import { AnimatedStat } from "@/components/AnimatedStat";
 import { Disclaimer } from "@/components/Disclaimer";
 import { PerfCalcPromo } from "@/components/PerfCalcPromo";
+import { NewYearGreeting } from "@/components/NewYearGreeting";
 import { getCases, getLegacy, getMedia, getMilestones, getNews, getPublications } from "@/lib/content";
 import { RESEARCH_CATEGORIES } from "@/lib/types";
 import { SITE_URL, SWAHILI_NAME } from "@/lib/site";
@@ -52,6 +53,7 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
+      <NewYearGreeting />
 
       {/* Stats band: every number is derived from verifiable facts or from the site's own content */}
       <section className="relative bg-navy-950 pb-16">
