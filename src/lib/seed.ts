@@ -567,6 +567,28 @@ export const publications: Publication[] = [
 export const news: NewsArticle[] = [
   // Real community news (not samples). Photos are in public/images/news/.
   {
+    id: "n-theatre-teamwork-2027",
+    slug: "teamwork-behind-every-successful-cardiac-procedure",
+    title: "Teamwork behind every successful cardiac procedure",
+    summary:
+      "Behind every successful cardiac procedure is precision, focus, and seamless multidisciplinary teamwork. CCP Faraja T Kaitaba and CCP Frank Sangana at the heart-lung machine.",
+    body: [
+      "Behind every successful cardiac procedure is precision, focus, and seamless multidisciplinary teamwork.",
+      "Grateful to play a role as Clinical Perfusionist in supporting patient life and recovery in the operating theater. 🫀🩺",
+      "**CCP. Faraja T Kaitaba** and **CCP. Frank Sangana** 🇹🇿",
+    ].join("\n\n"),
+    category: "Tanzania",
+    author: "Tanzania Perfusionist Community",
+    published_at: "2027-01-02",
+    image_url: "/images/news/theatre-teamwork-cover.webp",
+    gallery: [
+      "/images/news/theatre-teamwork-thumbs-up.webp",
+      "/images/news/theatre-teamwork-pump.webp",
+      "/images/news/theatre-teamwork-circuit.webp",
+    ],
+    tags: ["operating theatre", "teamwork", "clinical perfusion"],
+  },
+  {
     id: "n-new-year-2027",
     slug: "happy-new-year-2027",
     title: "Happy New Year 2027 from Tanzania Perfusionists!",
